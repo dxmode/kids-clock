@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>とけい</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="とけい">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4D96FF">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="rotate-hint" class="rotate-hint">
+    <div class="rotate-hint-icon">↻</div>
+    <div class="rotate-hint-text">タブレットを横向きにしてね</div>
+  </div>
+
+  <div id="start-overlay" class="start-overlay">
+    <div class="start-card">
+      <div class="start-emoji">🕓</div>
+      <div class="start-text">タップしてはじめる</div>
+    </div>
+  </div>
+
+  <div id="app" class="app">
+
+    <!-- ---------- Home: あそびかた + むずかしさ ---------- -->
+    <section id="screen-home" class="screen screen-home">
+      <div class="home-title">🕓 とけい</div>
+
+      <div class="home-grid">
+        <button class="mode-btn mode-read" data-mode="read" type="button">
+          <span class="mode-emoji">🕓</span>よむ
+          <span class="mode-sub">とけいを みて えらぶ</span>
+        </button>
+        <button class="mode-btn mode-find" data-mode="find" type="button">
+          <span class="mode-emoji">🔍</span>さがす
+          <span class="mode-sub">じかんの とけいを さがす</span>
+        </button>
+      </div>
+
+      <div class="level-row">
+        <button class="level-btn" data-level="easy" type="button">かんたん<span class="level-sub">◯じ</span></button>
+        <button class="level-btn" data-level="normal" type="button">ふつう<span class="level-sub">◯じ ◯じはん</span></button>
+        <button class="level-btn" data-level="hard" type="button">むずかしい<span class="level-sub">◯じ ◯ふん</span></button>
+      </div>
+    </section>
+
+    <!-- ---------- Play ---------- -->
+    <section id="screen-play" class="screen screen-play" hidden>
+      <header class="play-topbar">
+        <button id="btn-back" class="pill-btn" type="button">
+          <span class="pill-icon">🏠</span>もどる
+        </button>
+
+        <div id="progress-track" class="progress-track">
+          <div class="progress-rail">
+            <div class="progress-line"></div>
+            <div class="progress-stations">
+              <span class="progress-dot"></span>
+              <span class="progress-dot"></span>
+              <span class="progress-dot"></span>
+              <span class="progress-dot"></span>
+              <span class="progress-dot"></span>
+            </div>
+            <div id="progress-train" class="progress-train">🚂</div>
+          </div>
+        </div>
+
+        <button id="btn-replay" class="pill-btn" type="button">
+          <span class="pill-icon">🔊</span>もういちど
+        </button>
+      </header>
+
+      <div id="stage" class="stage">
+        <div class="prompt-area">
+          <div id="prompt-label" class="prompt-label">なんじ かな？</div>
+          <div id="prompt-glyph" class="prompt-glyph"></div>
+        </div>
+        <div id="choices" class="choices"></div>
+      </div>
+
+      <div id="train-track" class="train-track" hidden>
+        <div id="celebrate-train" class="celebrate-train">🚂</div>
+      </div>
+
+      <div id="goal-celebrate" class="goal-celebrate" hidden>
+        <div class="goal-celebrate-card">できたね！🎉</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
